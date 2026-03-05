@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Fuel, Phone } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -49,16 +49,20 @@ const Navbar = () => {
       ${scrolled ? "bg-white/80 shadow-lg" : "bg-white/50"}`}
     >
       <div className="container mx-auto flex items-center justify-between h-14 sm:h-16 px-4">
-        
+
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-red-600 flex items-center justify-center">
-            <Fuel className="w-5 h-5 text-white" />
-          </div>
+
+          <img
+            src="/favicon.ico"
+            alt="Petrol Pump Logo"
+            className="h-9 w-auto object-contain"
+          />
 
           <span className="font-bold text-lg text-gray-900">
             PetrolPump<span className="text-red-600">Services</span>
           </span>
+
         </Link>
 
         {/* Desktop Nav */}
@@ -67,7 +71,6 @@ const Navbar = () => {
           {navLinks.map((link) => {
             const active = location.pathname === link.path;
 
-            // Services Mega Menu
             if (link.label === "Services") {
               return (
                 <div key={link.path} className="relative group">
@@ -138,6 +141,7 @@ const Navbar = () => {
 
         {/* Phone + Button */}
         <div className="hidden md:flex items-center gap-4">
+
           <a
             href="tel:+917389654447"
             className="flex items-center gap-2 text-sm text-gray-700 hover:text-red-600"
@@ -149,6 +153,7 @@ const Navbar = () => {
           <Link to="/booking">
             <Button size="sm">Book Service</Button>
           </Link>
+
         </div>
 
         {/* Mobile Toggle */}
@@ -158,6 +163,7 @@ const Navbar = () => {
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
+
       </div>
 
       {/* Mobile Menu */}
@@ -170,6 +176,7 @@ const Navbar = () => {
             className="md:hidden bg-white border-t"
           >
             <div className="flex flex-col p-4 gap-3">
+
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
@@ -183,10 +190,12 @@ const Navbar = () => {
               <Link to="/booking">
                 <Button className="w-full">Book Service</Button>
               </Link>
+
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
     </nav>
   );
 };
